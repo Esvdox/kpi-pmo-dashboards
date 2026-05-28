@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Директора PMO • Парк Сказка • Apr–Sep 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0e1a;
+    --bg: #0f1420;
+    --surface: #161c2c;
+    --surface-2: #1c2436;
+    --surface-3: #232d42;
+    --border: rgba(196, 164, 110, 0.12);
+    --border-bright: rgba(196, 164, 110, 0.32);
+    --grid: rgba(196, 164, 110, 0.06);
+    --bronze: #c4a46e;
+    --bronze-bright: #d4b87f;
+    --bronze-dim: #8a754d;
+    --sand: #e8d4a8;
+    --text: #e6e9f0;
+    --text-muted: #8b94a8;
+    --text-dim: #5d6678;
+    --success: #4ade80;
+    --success-bg: rgba(74, 222, 128, 0.08);
+    --warning: #fbbf24;
+    --warning-bg: rgba(251, 191, 36, 0.08);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.08);
+    --info: #60a5fa;
+    --info-bg: rgba(96, 165, 250, 0.08);
+    --glow: 0 0 24px rgba(196, 164, 110, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(196, 164, 110, 0.08), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black, transparent 80%);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 28px 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--bronze), transparent);
+  }
+
+  .header-left .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--bronze);
+    box-shadow: 0 0 12px var(--bronze);
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, var(--sand) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .header .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-right .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .header-right .meta strong {
+    color: var(--bronze);
+    font-weight: 500;
+  }
+
+  /* TOOLBAR (с кнопками экспорта / сброса) */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .toolbar-info span#globalDone {
+    color: var(--bronze);
+    font-weight: 600;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tbtn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tbtn:hover {
+    border-color: var(--border-bright);
+    color: var(--sand);
+    background: var(--surface-2);
+  }
+
+  .tbtn.danger:hover {
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+
+  /* PERIOD BAR */
+  .period-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .period-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+    opacity: 0.5;
+  }
+
+  .period-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .period-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+
+  .period-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .period-meta strong {
+    color: var(--sand);
+    font-weight: 500;
+  }
+
+  .period-track {
+    height: 6px;
+    background: var(--surface-3);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .period-fill {
+    height: 100%;
+    width: 27%;
+    background: linear-gradient(90deg, var(--bronze-dim), var(--bronze), var(--bronze-bright));
+    box-shadow: 0 0 12px rgba(196, 164, 110, 0.5);
+    border-radius: 3px;
+    position: relative;
+    animation: fillProgress 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes fillProgress {
+    from { width: 0; }
+    to { width: 27%; }
+  }
+
+  .period-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .period-months span {
+    text-align: center;
+    padding: 4px 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .period-months span:first-child {
+    border-left: none;
+  }
+
+  .period-months span.current {
+    color: var(--bronze);
+    font-weight: 600;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--bronze);
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border: 1px solid var(--border-bright);
+    border-radius: 4px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-left: auto;
+  }
+
+  /* CEO SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .kpi-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--bronze);
+    opacity: 0.6;
+  }
+
+  .kpi-card.warning::before { background: var(--warning); }
+  .kpi-card.danger::before { background: var(--danger); }
+  .kpi-card.success::before { background: var(--success); }
+
+  .kpi-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+
+  .kpi-value {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff, var(--sand));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .kpi-value .unit {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    -webkit-text-fill-color: var(--text-muted);
+  }
+
+  .kpi-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* OBJECTIVES */
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .obj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .obj-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--border-bright), transparent 50%, transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .obj-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .obj-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--bronze);
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    background: rgba(196, 164, 110, 0.05);
+  }
+
+  .obj-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .obj-score strong {
+    color: var(--sand);
+    font-size: 13px;
+  }
+
+  .obj-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--sand);
+  }
+
+  .obj-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  .obj-meter {
+    height: 4px;
+    background: var(--surface-3);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .obj-meter-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--bronze-dim), var(--bronze));
+    box-shadow: 0 0 8px rgba(196, 164, 110, 0.4);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s;
+    width: 0;
+  }
+
+  .obj-meter-fill.warn { background: linear-gradient(90deg, #b45309, var(--warning)); box-shadow: 0 0 8px rgba(251, 191, 36, 0.4); }
+  .obj-meter-fill.danger { background: linear-gradient(90deg, #991b1b, var(--danger)); box-shadow: 0 0 8px rgba(248, 113, 113, 0.4); }
+  .obj-meter-fill.success { background: linear-gradient(90deg, #15803d, var(--success)); box-shadow: 0 0 8px rgba(74, 222, 128, 0.4); }
+
+  /* KR-list (интерактивные чекбоксы) */
+  .kr-list, .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kr-item, .check-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 10px;
+    align-items: start;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 8px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+
+  .kr-item:hover, .check-row:hover {
+    background: var(--surface-2);
+  }
+
+  /* Кастомный чек-бокс */
+  .chk {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border: 1.5px solid var(--bronze-dim);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .chk:hover {
+    border-color: var(--bronze);
+    box-shadow: 0 0 0 3px rgba(196, 164, 110, 0.1);
+  }
+
+  .chk:checked {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    box-shadow: 0 0 10px rgba(196, 164, 110, 0.4);
+  }
+
+  .chk:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0px;
+    width: 5px;
+    height: 10px;
+    border: solid #1a1410;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .kr-item:has(.chk:checked) .kr-text,
+  .check-row:has(.chk:checked) .check-text {
+    text-decoration: line-through;
+    text-decoration-color: var(--bronze-dim);
+    color: var(--text-muted);
+  }
+
+  .kr-item:has(.chk:checked) .kr-text small,
+  .check-row:has(.chk:checked) .check-text small {
+    color: var(--text-dim);
+  }
+
+  .kr-text {
+    color: var(--text);
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+
+  .kr-text small {
+    color: var(--text-muted);
+    font-size: 11px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .kr-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--bronze);
+    font-weight: 500;
+    padding-top: 2px;
+  }
+
+  .obj-stats {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .obj-stats strong {
+    color: var(--bronze);
+    font-weight: 500;
+  }
+
+  /* ROADMAP / GANTT */
+  .roadmap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    overflow-x: auto;
+  }
+
+  .gantt {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 0;
+    min-width: 900px;
+  }
+
+  .gantt-header-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    padding: 0 0 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gantt-header-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .gantt-month {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 4px 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .gantt-month:first-child { border-left: none; }
+  .gantt-month.current { color: var(--bronze); }
+
+  .gantt-task {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 22px auto 1fr;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .gantt-task:hover {
+    background: var(--surface-2);
+  }
+
+  .task-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--bronze);
+    flex-shrink: 0;
+  }
+
+  .task-name {
+    color: var(--text);
+    line-height: 1.3;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+
+  .gantt-task:has(.chk:checked) .task-name {
+    text-decoration: line-through;
+    text-decoration-color: var(--bronze-dim);
+    color: var(--text-muted);
+  }
+
+  .gantt-task:has(.chk:checked) ~ .gantt-track .gantt-bar {
+    opacity: 0.4;
+    filter: saturate(0.5);
+  }
+
+  .gantt-track {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: 49px;
+    align-items: center;
+  }
+
+  .gantt-track::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 0; bottom: 0;
+    background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: calc(100% / 6) 100%;
+    pointer-events: none;
+  }
+
+  .gantt-bar {
+    position: absolute;
+    height: 22px;
+    border-radius: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(196, 164, 110, 0.3), rgba(196, 164, 110, 0.7));
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 0 12px rgba(196, 164, 110, 0.2);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--sand);
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.3s, filter 0.3s;
+  }
+
+  .gantt-bar.priority {
+    background: linear-gradient(90deg, rgba(196, 164, 110, 0.5), rgba(212, 184, 127, 0.9));
+    border-color: var(--bronze);
+    box-shadow: 0 0 16px rgba(196, 164, 110, 0.45);
+    color: #1a1410;
+    font-weight: 600;
+  }
+
+  .gantt-bar.warn {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.6));
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+    color: var(--warning);
+  }
+
+  .gantt-bar.system {
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.2), rgba(96, 165, 250, 0.5));
+    border-color: rgba(96, 165, 250, 0.4);
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.15);
+    color: #b3d4fc;
+  }
+
+  .today-line {
+    position: absolute;
+    top: -8px;
+    bottom: 0;
+    width: 0;
+    border-left: 2px dashed var(--danger);
+    z-index: 5;
+    pointer-events: none;
+    left: 27%;
+  }
+
+  .today-line::before {
+    content: 'СЕГОДНЯ';
+    position: absolute;
+    top: -8px;
+    left: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--danger);
+    letter-spacing: 0.1em;
+    background: var(--bg-deep);
+    padding: 0 4px;
+  }
+
+  .gantt-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-swatch {
+    width: 22px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  .legend-swatch.priority { background: linear-gradient(90deg, rgba(196,164,110,0.5), rgba(212,184,127,0.9)); border-color: var(--bronze); }
+  .legend-swatch.system { background: linear-gradient(90deg, rgba(96,165,250,0.2), rgba(96,165,250,0.5)); border-color: rgba(96,165,250,0.4); }
+  .legend-swatch.normal { background: linear-gradient(90deg, rgba(196,164,110,0.3), rgba(196,164,110,0.7)); border-color: var(--border-bright); }
+  .legend-swatch.warn { background: linear-gradient(90deg, rgba(251,191,36,0.25), rgba(251,191,36,0.6)); border-color: rgba(251,191,36,0.5); }
+
+  /* TWO COLUMN */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sand);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title-icon {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .panel-title-icon.danger { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+  .panel-title-icon.bronze { background: var(--bronze); box-shadow: 0 0 8px var(--bronze); }
+
+  .panel-counter {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .panel-counter strong {
+    color: var(--bronze);
+  }
+
+  .risk-list, .dec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .risk-item, .dec-item {
+    padding: 12px 14px 12px 12px;
+    background: var(--surface-2);
+    border-left: 2px solid var(--bronze-dim);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .risk-item:hover, .dec-item:hover {
+    transform: translateX(2px);
+  }
+
+  .risk-item.high { border-left-color: var(--danger); background: var(--danger-bg); }
+  .risk-item.med { border-left-color: var(--warning); background: var(--warning-bg); }
+  .risk-item.low { border-left-color: var(--success); background: var(--success-bg); }
+  .dec-item { border-left-color: var(--bronze); }
+
+  .risk-item:has(.chk:checked), .dec-item:has(.chk:checked) {
+    opacity: 0.55;
+    border-left-color: var(--success) !important;
+  }
+
+  .risk-item:has(.chk:checked) .risk-name,
+  .dec-item:has(.chk:checked) .dec-name {
+    text-decoration: line-through;
+  }
+
+  .risk-content, .dec-content {
+    min-width: 0;
+  }
+
+  .risk-head, .dec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .risk-name, .dec-name {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .risk-meta, .dec-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .risk-desc, .dec-desc {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  /* EVIDENCE PACK */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .ev-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+  }
+
+  .ev-card:hover {
+    border-color: var(--border-bright);
+    background: var(--surface-3);
+  }
+
+  .ev-card:has(.chk:checked) {
+    border-color: rgba(74, 222, 128, 0.3);
+    background: rgba(74, 222, 128, 0.04);
+  }
+
+  .ev-card:has(.chk:checked) .ev-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .ev-body {
+    min-width: 0;
+  }
+
+  .ev-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .ev-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid;
+    flex-shrink: 0;
+  }
+
+  .ev-pill.done { color: var(--success); border-color: rgba(74, 222, 128, 0.3); background: var(--success-bg); }
+  .ev-pill.wip { color: var(--warning); border-color: rgba(251, 191, 36, 0.3); background: var(--warning-bg); }
+  .ev-pill.todo { color: var(--text-dim); border-color: var(--border); }
+
+  .ev-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--bronze);
+    font-weight: 500;
+  }
+
+  .ev-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .ev-artifact {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-mark {
+    color: var(--bronze);
+  }
+
+  /* TOAST уведомление */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    border-left: 3px solid var(--bronze);
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--sand);
+    letter-spacing: 0.08em;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .objectives-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .evidence-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .container { padding: 20px 16px 40px; }
+    .header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .header-right { text-align: left; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .evidence-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 24px; }
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .container { max-width: 100%; }
+    .toolbar, .toast { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="eyebrow">PMO • Executive Dashboard • CEO-ready</div>
+      <h1>KPI Директора PMO</h1>
+      <div class="subtitle">Парк Сказка • цикл апрель – сентябрь 2026 • методология SMART + OKR</div>
+    </div>
+    <div class="header-right">
+      <div class="meta">DATE • <strong>27.05.2026</strong></div>
+      <div class="meta">VERSION • <strong>v1.1 interactive</strong></div>
+      <div class="meta">CONTOUR • <strong>HEAD OF PMO</strong></div>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-info">
+      ВЫПОЛНЕНО ПО ПОРТФЕЛЮ: <span id="globalDone">0 / 0</span> • ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ: <span id="lastUpdated">—</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="tbtn" id="exportBtn">⤓ Экспорт JSON</button>
+      <button class="tbtn" id="importBtn">⤒ Импорт JSON</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+      <button class="tbtn danger" id="resetBtn">⟲ Сбросить всё</button>
+    </div>
+  </div>
+
+  <!-- PERIOD BAR -->
+  <div class="period-bar">
+    <div class="period-header">
+      <div class="period-title">Цикл KPI • 6 месяцев</div>
+      <div class="period-meta">Месяц <strong>2 / 6</strong> • прошло <strong>57 дн.</strong> из 184 • остаток <strong>127 дн.</strong></div>
+    </div>
+    <div class="period-track">
+      <div class="period-fill"></div>
+    </div>
+    <div class="period-months">
+      <span>APR</span>
+      <span class="current">MAY ●</span>
+      <span>JUN</span>
+      <span>JUL</span>
+      <span>AUG</span>
+      <span>SEP</span>
+    </div>
+  </div>
+
+  <!-- CEO SUMMARY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">CEO Summary • портфельные сигналы</span>
+      <span class="section-subtitle">обновляется автоматически</span>
+    </div>
+    <div class="summary-grid">
+      <div class="kpi-card" id="cardScore">
+        <div class="kpi-label">Общий KPI score</div>
+        <div class="kpi-value"><span id="kpiScore">0</span><span class="unit">/100</span></div>
+        <div class="kpi-desc" id="kpiScoreDesc">по 3 целям и evidence pack</div>
+      </div>
+      <div class="kpi-card warning" id="cardMaturity">
+        <div class="kpi-label">Зрелость PMO</div>
+        <div class="kpi-value"><span id="kpiMaturity">2.4</span><span class="unit">/5</span></div>
+        <div class="kpi-desc">переход от хаоса к стандарту</div>
+      </div>
+      <div class="kpi-card success" id="cardAI">
+        <div class="kpi-label">AI-сценариев в бою</div>
+        <div class="kpi-value"><span id="kpiAI">1</span><span class="unit">/3</span></div>
+        <div class="kpi-desc">статусы; в пилоте — риски, протоколы</div>
+      </div>
+      <div class="kpi-card danger" id="cardDec">
+        <div class="kpi-label">Открытых решений CEO</div>
+        <div class="kpi-value"><span id="kpiDec">4</span></div>
+        <div class="kpi-desc">блокируют запуск стандарта</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 OBJECTIVES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Три цели • OKR</span>
+      <span class="section-subtitle">отмечайте выполненное — % пересчитывается автоматически</span>
+    </div>
+    <div class="objectives-grid">
+
+      <!-- OBJ 1 -->
+      <div class="obj-card" data-obj="O1">
+        <div class="obj-header">
+          <span class="obj-tag">O1 • Личное</span>
+          <span class="obj-score">score <strong data-role="obj-score">0%</strong></span>
+        </div>
+        <div class="obj-title">Эффективный лидер PM с AI-инструментарием</div>
+        <div class="obj-desc">Стать управленцем, готовым передать функцию преемнику и работать через AI как ускоритель.</div>
+        <div class="obj-meter"><div class="obj-meter-fill" data-role="obj-meter" style="width: 0%"></div></div>
+        <ul class="kr-list">
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O1-KR1" data-weight="75">
+            <span class="kr-text">KR1.1 Курсы PMI / AI-PM пройдены<small>2 из 3 модулей • сертификация Q3</small></span>
+            <span class="kr-pct">75%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O1-KR2" data-weight="60">
+            <span class="kr-text">KR1.2 AI-сценарии лично используются<small>еженедельно: дайджесты, риск-сводки</small></span>
+            <span class="kr-pct">60%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O1-KR3" data-weight="55">
+            <span class="kr-text">KR1.3 Саксессор выбран и в развитии<small>shortlist готов, IPR — июнь</small></span>
+            <span class="kr-pct">55%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O1-KR4" data-weight="90">
+            <span class="kr-text">KR1.4 Ритм 1:1 с CEO раз в 2 нед<small>устойчиво с апреля</small></span>
+            <span class="kr-pct">90%</span>
+          </li>
+        </ul>
+        <div class="obj-stats">Выполнено: <strong data-role="obj-counter">0 / 4</strong></div>
+      </div>
+
+      <!-- OBJ 2 -->
+      <div class="obj-card" data-obj="O2">
+        <div class="obj-header">
+          <span class="obj-tag">O2 • Команда</span>
+          <span class="obj-score">score <strong data-role="obj-score">0%</strong></span>
+        </div>
+        <div class="obj-title">Зрелый, прозрачный, измеримый PMO</div>
+        <div class="obj-desc">Перейти от набора PM к работающей системе со стандартом, ритмом и дашбордами.</div>
+        <div class="obj-meter"><div class="obj-meter-fill" data-role="obj-meter" style="width: 0%"></div></div>
+        <ul class="kr-list">
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR1" data-weight="65">
+            <span class="kr-text">KR2.1 Единый стандарт проекта внедрён<small>regulation v4.2, минимальный пакет артефактов</small></span>
+            <span class="kr-pct">65%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR2" data-weight="70">
+            <span class="kr-text">KR2.2 Weekly status и portfolio summary в ритме<small>5/7 проектов в едином шаблоне</small></span>
+            <span class="kr-pct">70%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR3" data-weight="35">
+            <span class="kr-text">KR2.3 Risk review и эскалации работают<small>цикл идентификации запущен, реагирование — слабое</small></span>
+            <span class="kr-pct">35%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR4" data-weight="25">
+            <span class="kr-text">KR2.4 SLA PMO и внутренний NPS ≥ 4.0<small>замер на июнь, базовая линия не зафиксирована</small></span>
+            <span class="kr-pct">25%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR5" data-weight="50">
+            <span class="kr-text">KR2.5 База знаний и lessons learned<small>2 post-mortem за апрель</small></span>
+            <span class="kr-pct">50%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O2-KR6" data-weight="55">
+            <span class="kr-text">KR2.6 AI penetration ≥ 60% PM<small>5/9 PM пользуются регулярно</small></span>
+            <span class="kr-pct">55%</span>
+          </li>
+        </ul>
+        <div class="obj-stats">Выполнено: <strong data-role="obj-counter">0 / 6</strong></div>
+      </div>
+
+      <!-- OBJ 3 -->
+      <div class="obj-card" data-obj="O3">
+        <div class="obj-header">
+          <span class="obj-tag">O3 • Компания</span>
+          <span class="obj-score">score <strong data-role="obj-score">0%</strong></span>
+        </div>
+        <div class="obj-title">Стратегические проекты — в срок и в бюджете</div>
+        <div class="obj-desc">PMO как опора бизнес-роста: сезон 2026 запущен без срывов, ценность подтверждена.</div>
+        <div class="obj-meter"><div class="obj-meter-fill" data-role="obj-meter" style="width: 0%"></div></div>
+        <ul class="kr-list">
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O3-KR1" data-weight="57">
+            <span class="kr-text">KR3.1 Соблюдение сроков по top-проектам ≥ 80%<small>7 проектов в портфеле, 4 — на риске</small></span>
+            <span class="kr-pct">57%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O3-KR2" data-weight="65">
+            <span class="kr-text">KR3.2 Бюджетное отклонение ≤ 10%<small>факт +6%, прогноз +9%</small></span>
+            <span class="kr-pct">65%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O3-KR3" data-weight="20">
+            <span class="kr-text">KR3.3 Внутренний NPS заказчиков ≥ 4.2<small>замер не проведён</small></span>
+            <span class="kr-pct">20%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O3-KR4" data-weight="50">
+            <span class="kr-text">KR3.4 Grand Opening сезона без срыва вех<small>3 из 7 проектов идут в графике</small></span>
+            <span class="kr-pct">50%</span>
+          </li>
+          <li class="kr-item">
+            <input type="checkbox" class="chk" data-id="O3-KR5" data-weight="0">
+            <span class="kr-text">KR3.5 Benefits realization после запуска<small>замер сентябрь–октябрь</small></span>
+            <span class="kr-pct">—</span>
+          </li>
+        </ul>
+        <div class="obj-stats">Выполнено: <strong data-role="obj-counter">0 / 5</strong></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROADMAP / GANTT -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Календарный план реализации KPI</span>
+      <span class="section-subtitle">apr – sep 2026 • отметьте завершённые инициативы</span>
+    </div>
+
+    <div class="roadmap">
+      <div class="gantt">
+        <div class="gantt-header-left">Инициатива <span id="ganttCounter" style="float:right; color: var(--bronze);">0 / 12</span></div>
+        <div class="gantt-header-months">
+          <div class="gantt-month">Apr</div>
+          <div class="gantt-month current">May</div>
+          <div class="gantt-month">Jun</div>
+          <div class="gantt-month">Jul</div>
+          <div class="gantt-month">Aug</div>
+          <div class="gantt-month">Sep</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T01">
+          <span class="task-id">T01</span>
+          <span class="task-name">Единый стандарт проекта v4.2</span>
+        </div>
+        <div class="gantt-track">
+          <div class="today-line"></div>
+          <div class="gantt-bar priority" style="left: 0%; width: 33.3%;">P0 • CEO approval</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T02">
+          <span class="task-id">T02</span>
+          <span class="task-name">Triage портфеля: active/hold/stop</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar priority" style="left: 0%; width: 25%;">P0</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T03">
+          <span class="task-id">T03</span>
+          <span class="task-name">Weekly status + portfolio summary</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar priority" style="left: 8%; width: 84%;">P0 • устойчивый ритм</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T04">
+          <span class="task-id">T04</span>
+          <span class="task-name">Risk review + правила эскалации</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar priority" style="left: 16.7%; width: 33.3%;">P0 • запуск</div>
+          <div class="gantt-bar" style="left: 50%; width: 42%;">в режиме</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T05">
+          <span class="task-id">T05</span>
+          <span class="task-name">3 AI-сценария в бою (human-in-the-loop)</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar warn" style="left: 16.7%; width: 25%;">пилот</div>
+          <div class="gantt-bar priority" style="left: 41.7%; width: 33.3%;">3/3 в бою</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T06">
+          <span class="task-id">T06</span>
+          <span class="task-name">CEO-ready dashboard + пакет решений</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar priority" style="left: 16.7%; width: 16.7%;">v1.0</div>
+          <div class="gantt-bar" style="left: 33.3%; width: 58.4%;">итерации</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T07">
+          <span class="task-id">T07</span>
+          <span class="task-name">ДИ и процессы PMO актуализация</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar system" style="left: 8%; width: 25%;">redesign</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T08">
+          <span class="task-id">T08</span>
+          <span class="task-name">Единый источник правды (цифровая среда)</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar system" style="left: 8%; width: 50%;">внедрение</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T09">
+          <span class="task-id">T09</span>
+          <span class="task-name">Discovery backlog по ключевому продукту</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar warn" style="left: 25%; width: 25%;">формирование</div>
+          <div class="gantt-bar" style="left: 50%; width: 33.3%;">приоритизация</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T10">
+          <span class="task-id">T10</span>
+          <span class="task-name">Assessment команды + выбор саксессора</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar warn" style="left: 16.7%; width: 25%;">assessment</div>
+          <div class="gantt-bar" style="left: 41.7%; width: 50%;">развитие IPR</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T11">
+          <span class="task-id">T11</span>
+          <span class="task-name">База знаний + lessons learned ритм</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar system" style="left: 25%; width: 67%;">накопление + повторное использование</div>
+        </div>
+
+        <div class="gantt-task">
+          <input type="checkbox" class="chk" data-id="T12">
+          <span class="task-id">T12</span>
+          <span class="task-name">SLA PMO + 360 + внутренний NPS</span>
+        </div>
+        <div class="gantt-track">
+          <div class="gantt-bar system" style="left: 33.3%; width: 25%;">baseline</div>
+          <div class="gantt-bar warn" style="left: 66.7%; width: 25%;">замер #1</div>
+        </div>
+
+      </div>
+
+      <div class="gantt-legend">
+        <div class="legend-item"><span class="legend-swatch priority"></span><span>P0 — critical path</span></div>
+        <div class="legend-item"><span class="legend-swatch normal"></span><span>в работе</span></div>
+        <div class="legend-item"><span class="legend-swatch warn"></span><span>пилот / under risk</span></div>
+        <div class="legend-item"><span class="legend-swatch system"></span><span>системная инициатива</span></div>
+        <div class="legend-item"><span style="border-left: 2px dashed var(--danger); height: 14px; width: 0;"></span><span style="color: var(--danger);">сегодня • 27.05</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE PACK -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Evidence pack • артефакты под KPI</span>
+      <span class="section-subtitle"><span id="evCounter">0 / 9</span> готово</span>
+    </div>
+    <div class="evidence-grid">
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV01">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill done">Готово</span><span class="ev-pct">100%</span></div>
+          <div class="ev-name">Регламент v4.2 (executive-версия)</div>
+          <div class="ev-artifact">PDF • утверждён CEO • 02.04</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV02">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill done">Готово</span><span class="ev-pct">100%</span></div>
+          <div class="ev-name">Минимальный пакет артефактов</div>
+          <div class="ev-artifact">Brief / Passport / RACI / Реестр рисков</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV03">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill wip">В работе</span><span class="ev-pct">70%</span></div>
+          <div class="ev-name">Единый weekly status</div>
+          <div class="ev-artifact">5/7 PM • полное покрытие — июнь</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV04">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill wip">В работе</span><span class="ev-pct">65%</span></div>
+          <div class="ev-name">Portfolio summary (ежемесячно)</div>
+          <div class="ev-artifact">v1 готов, требуется автоматизация</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV05">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill wip">В работе</span><span class="ev-pct">55%</span></div>
+          <div class="ev-name">Реестры рисков по портфелю</div>
+          <div class="ev-artifact">7/7 проектов, качество — неоднородное</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV06">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill wip">В работе</span><span class="ev-pct">50%</span></div>
+          <div class="ev-name">CEO-ready dashboard</div>
+          <div class="ev-artifact">v1.1 • итерации до сентября</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV07">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill wip">В работе</span><span class="ev-pct">40%</span></div>
+          <div class="ev-name">AI-сценарии (3 в бою)</div>
+          <div class="ev-artifact">статусы ✓ • риски • протоколы</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV08">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill todo">Старт</span><span class="ev-pct">25%</span></div>
+          <div class="ev-name">SLA PMO + замер NPS</div>
+          <div class="ev-artifact">baseline — июнь • замер #1 — август</div>
+        </div>
+      </label>
+      <label class="ev-card">
+        <input type="checkbox" class="chk" data-id="EV09">
+        <div class="ev-body">
+          <div class="ev-status"><span class="ev-pill todo">Старт</span><span class="ev-pct">15%</span></div>
+          <div class="ev-name">База знаний / lessons learned</div>
+          <div class="ev-artifact">2 post-mortem • шаблон — май</div>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <!-- RISKS + DECISIONS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Управленческие риски и решения CEO</span>
+      <span class="section-subtitle">критический контур</span>
+    </div>
+    <div class="two-col">
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-icon danger"></span>Риски выполнения KPI
+          <span class="panel-counter">Закрыто: <strong id="riskCounter">0 / 5</strong></span>
+        </div>
+        <div class="risk-list">
+          <label class="risk-item high">
+            <input type="checkbox" class="chk" data-id="R01">
+            <div class="risk-content">
+              <div class="risk-head"><span class="risk-name">Risk review без реагирования</span><span class="risk-meta">P: 0.7 • I: high</span></div>
+              <div class="risk-desc">Цикл идентификации запущен, но реагирование слабое — риски не превращаются в решения. Триггер срыва сроков по 4 проектам.</div>
+            </div>
+          </label>
+          <label class="risk-item high">
+            <input type="checkbox" class="chk" data-id="R02">
+            <div class="risk-content">
+              <div class="risk-head"><span class="risk-name">Несопоставимые статусы между PM</span><span class="risk-meta">P: 0.6 • I: high</span></div>
+              <div class="risk-desc">2/7 PM продолжают приносить статусы в собственных шаблонах. CEO видит фрагменты, а не картину.</div>
+            </div>
+          </label>
+          <label class="risk-item med">
+            <input type="checkbox" class="chk" data-id="R03">
+            <div class="risk-content">
+              <div class="risk-head"><span class="risk-name">AI-сценарии без human validation</span><span class="risk-meta">P: 0.4 • I: med</span></div>
+              <div class="risk-desc">Скорость > качество. Нужны правила приёмки AI-выходов и регламент проверки.</div>
+            </div>
+          </label>
+          <label class="risk-item med">
+            <input type="checkbox" class="chk" data-id="R04">
+            <div class="risk-content">
+              <div class="risk-head"><span class="risk-name">Саксессор не выбран до сентября</span><span class="risk-meta">P: 0.5 • I: med</span></div>
+              <div class="risk-desc">Shortlist есть, IPR не запущен. Без преемника функция не масштабируется.</div>
+            </div>
+          </label>
+          <label class="risk-item low">
+            <input type="checkbox" class="chk" data-id="R05">
+            <div class="risk-content">
+              <div class="risk-head"><span class="risk-name">Closure / benefits realization</span><span class="risk-meta">P: 0.3 • I: low</span></div>
+              <div class="risk-desc">Замер ценности после запуска не встроен в цикл проектов. Срок — Q3.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span class="panel-title-icon bronze"></span>Решения от CEO
+          <span class="panel-counter">Принято: <strong id="decCounter">0 / 4</strong></span>
+        </div>
+        <div class="dec-list">
+          <label class="dec-item">
+            <input type="checkbox" class="chk" data-id="D01">
+            <div class="dec-content">
+              <div class="dec-head"><span class="dec-name">D-01 • Утверждение единого стандарта</span><span class="dec-meta">Срок: 02.06</span></div>
+              <div class="dec-desc">Утвердить минимальный пакет артефактов как обязательный для всех проектов. Без подписи CEO PM трактуют его как «рекомендацию».</div>
+            </div>
+          </label>
+          <label class="dec-item">
+            <input type="checkbox" class="chk" data-id="D02">
+            <div class="dec-content">
+              <div class="dec-head"><span class="dec-name">D-02 • Право STOP / HOLD проекта</span><span class="dec-meta">Срок: 10.06</span></div>
+              <div class="dec-desc">Делегировать Директору PMO решение HOLD до утверждения комитетом для проектов вне критического пути.</div>
+            </div>
+          </label>
+          <label class="dec-item">
+            <input type="checkbox" class="chk" data-id="D03">
+            <div class="dec-content">
+              <div class="dec-head"><span class="dec-name">D-03 • Бюджет на AI-инструменты</span><span class="dec-meta">Срок: 15.06</span></div>
+              <div class="dec-desc">Подтвердить бюджет на лицензии (Claude / GPT enterprise, MS Project Online) для 3 AI-сценариев и портфельного дашборда.</div>
+            </div>
+          </label>
+          <label class="dec-item">
+            <input type="checkbox" class="chk" data-id="D04">
+            <div class="dec-content">
+              <div class="dec-head"><span class="dec-name">D-04 • Ритм управления портфелем</span><span class="dec-meta">Срок: 20.06</span></div>
+              <div class="dec-desc">Зафиксировать формат: weekly 1:1 PMO–CEO, monthly portfolio review, quarterly investment committee.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>Парк Сказка • PMO • Strategic Blueprint</div>
+    <div>состояние сохраняется в localStorage этого браузера</div>
+    <div class="footer-mark">● confidential • CEO-only</div>
+  </footer>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Сохранено</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'pmo_kpi_dashboard_state_v1';
+
+  // --- State load/save ---
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { checks: {}, updated: null };
+      return JSON.parse(raw);
+    } catch (e) {
+      return { checks: {}, updated: null };
+    }
+  }
+
+  function saveState(state) {
+    try {
+      state.updated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  const state = loadState();
+  if (!state.checks) state.checks = {};
+
+  // --- Toast ---
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  }
+
+  // --- Apply state to DOM ---
+  function applyState() {
+    document.querySelectorAll('.chk').forEach(chk => {
+      const id = chk.dataset.id;
+      chk.checked = !!state.checks[id];
+    });
+    recalcAll();
+  }
+
+  // --- Recalc per objective + global ---
+  function recalcObjectives() {
+    const objCards = document.querySelectorAll('.obj-card');
+    let allDone = 0, allTotal = 0;
+
+    objCards.forEach(card => {
+      const checks = card.querySelectorAll('.chk');
+      const total = checks.length;
+      let done = 0;
+      let weightedSum = 0;
+      let weightedMax = 0;
+
+      checks.forEach(chk => {
+        const w = parseFloat(chk.dataset.weight || 0);
+        // Каждый KR имеет базовый вес (текущий % выполнения).
+        // Когда отмечен — считаем 100%, когда нет — берём текущий процент по умолчанию.
+        const value = chk.checked ? 100 : w;
+        weightedSum += value;
+        weightedMax += 100;
+        if (chk.checked) done++;
+      });
+
+      const pct = weightedMax > 0 ? Math.round(weightedSum / weightedMax * 100) : 0;
+
+      // Score
+      card.querySelector('[data-role="obj-score"]').textContent = pct + '%';
+
+      // Counter
+      card.querySelector('[data-role="obj-counter"]').textContent = `${done} / ${total}`;
+
+      // Meter
+      const meter = card.querySelector('[data-role="obj-meter"]');
+      meter.style.width = pct + '%';
+      meter.classList.remove('warn', 'danger', 'success');
+      if (pct >= 80) meter.classList.add('success');
+      else if (pct >= 55) {} // bronze (default)
+      else if (pct >= 35) meter.classList.add('warn');
+      else meter.classList.add('danger');
+
+      allDone += done;
+      allTotal += total;
+    });
+
+    return { allDone, allTotal };
+  }
+
+  function recalcKPIScore() {
+    // Общий KPI score = взвешенное среднее по трём целям + бонус за evidence pack
+    const objCards = document.querySelectorAll('.obj-card');
+    const objWeights = { O1: 0.25, O2: 0.40, O3: 0.35 };
+    let total = 0;
+    objCards.forEach(card => {
+      const obj = card.dataset.obj;
+      const pct = parseInt(card.querySelector('[data-role="obj-score"]').textContent) || 0;
+      total += pct * (objWeights[obj] || 0);
+    });
+    const score = Math.round(total);
+    document.getElementById('kpiScore').textContent = score;
+
+    // Стиль карточки по порогам
+    const card = document.getElementById('cardScore');
+    card.classList.remove('warning', 'danger', 'success');
+    if (score >= 80) card.classList.add('success');
+    else if (score >= 60) {} // bronze default
+    else if (score >= 40) card.classList.add('warning');
+    else card.classList.add('danger');
+
+    // Описание
+    let desc = '';
+    if (score >= 80) desc = 'на цели по итогам цикла';
+    else if (score >= 60) desc = 'в рабочем темпе';
+    else if (score >= 40) desc = 'ниже целевого темпа';
+    else desc = 'критическое отставание';
+    document.getElementById('kpiScoreDesc').textContent = desc;
+  }
+
+  function recalcGantt() {
+    const ganttChks = document.querySelectorAll('.gantt-task .chk');
+    const total = ganttChks.length;
+    let done = 0;
+    ganttChks.forEach(c => { if (c.checked) done++; });
+    document.getElementById('ganttCounter').textContent = `${done} / ${total}`;
+  }
+
+  function recalcEvidence() {
+    const evChks = document.querySelectorAll('.ev-card .chk');
+    const total = evChks.length;
+    let done = 0;
+    evChks.forEach(c => { if (c.checked) done++; });
+    document.getElementById('evCounter').textContent = `${done} / ${total}`;
+  }
+
+  function recalcRisks() {
+    const chks = document.querySelectorAll('.risk-item .chk');
+    let done = 0;
+    chks.forEach(c => { if (c.checked) done++; });
+    document.getElementById('riskCounter').textContent = `${done} / ${chks.length}`;
+  }
+
+  function recalcDecisions() {
+    const chks = document.querySelectorAll('.dec-item .chk');
+    let done = 0;
+    chks.forEach(c => { if (c.checked) done++; });
+    document.getElementById('decCounter').textContent = `${done} / ${chks.length}`;
+
+    // Открытых решений = всего - принятых
+    document.getElementById('kpiDec').textContent = chks.length - done;
+    const card = document.getElementById('cardDec');
+    card.classList.remove('warning', 'danger', 'success');
+    const open = chks.length - done;
+    if (open === 0) card.classList.add('success');
+    else if (open <= 2) card.classList.add('warning');
+    else card.classList.add('danger');
+  }
+
+  function recalcGlobal() {
+    const all = document.querySelectorAll('.chk');
+    let done = 0;
+    all.forEach(c => { if (c.checked) done++; });
+    document.getElementById('globalDone').textContent = `${done} / ${all.length}`;
+
+    // Last updated
+    const lu = state.updated ? new Date(state.updated) : null;
+    document.getElementById('lastUpdated').textContent = lu
+      ? lu.toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' })
+      : '—';
+  }
+
+  function recalcAll() {
+    recalcObjectives();
+    recalcKPIScore();
+    recalcGantt();
+    recalcEvidence();
+    recalcRisks();
+    recalcDecisions();
+    recalcGlobal();
+  }
+
+  // --- Event handlers ---
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches('.chk')) return;
+    const id = e.target.dataset.id;
+    if (e.target.checked) state.checks[id] = true;
+    else delete state.checks[id];
+    saveState(state);
+    recalcAll();
+    toast(e.target.checked ? '✓ Отмечено: ' + id : '○ Снято: ' + id);
+  });
+
+  // Reset
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (!confirm('Сбросить все отметки? Это действие нельзя отменить.')) return;
+    state.checks = {};
+    saveState(state);
+    document.querySelectorAll('.chk').forEach(c => c.checked = false);
+    recalcAll();
+    toast('Все отметки сброшены');
+  });
+
+  // Export
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const dataStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = `pmo_kpi_state_${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Состояние выгружено');
+  });
+
+  // Import
+  document.getElementById('importBtn').addEventListener('click', () => {
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && typeof parsed === 'object' && parsed.checks) {
+          state.checks = parsed.checks;
+          saveState(state);
+          applyState();
+          toast('Состояние загружено');
+        } else {
+          toast('Неверный формат файла');
+        }
+      } catch (err) {
+        toast('Ошибка чтения файла');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // --- Init ---
+  applyState();
+})();
+</script>
+</body>
+</html>
